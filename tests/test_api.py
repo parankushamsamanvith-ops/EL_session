@@ -28,9 +28,11 @@ def client(tmp_path, monkeypatch):
                 "inference_latency_ms": 5.0,
             }
 
+    # Install the test predictor before lifespan startup so unit tests do not
+    # require production model artifacts.
+    app.state.predictor = MockPredictor()
+
     with TestClient(app) as test_client:
-        # Override the real predictor after FastAPI lifespan startup
-        app.state.predictor = MockPredictor()
         yield test_client
 
 
