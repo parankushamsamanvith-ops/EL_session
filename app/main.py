@@ -17,7 +17,8 @@ CONFIDENCE_THRESHOLD = 0.60
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     init_db()
-    app.state.predictor = TicketPredictor()
+    if not hasattr(app.state, "predictor"):
+        app.state.predictor = TicketPredictor()
     yield
 
 
